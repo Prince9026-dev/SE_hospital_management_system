@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePoint Hospital Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <b>✚</b>
+            <span>
+                <strong>CarePoint</strong>
+                <small>Hospital Management</small>
+            </span>
+        </div>
+
+        <p class="muted">WORKSPACE</p>
+
+        <button class="nav active" data-view="dashboard">▦ &nbsp; Dashboard</button>
+        <button class="nav" data-view="patients">♙ &nbsp; Patients</button>
+        <button class="nav" data-view="register">＋ &nbsp; Register Patient</button>
+        <button class="nav" data-view="reports">▤ &nbsp; Reports</button>
+
+        <div class="admin">CP &nbsp; Hospital Admin</div>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <small>HOSPITAL OPERATIONS</small>
+                <h1 id="heading">Dashboard</h1>
+            </div>
+            <button class="primary" id="quick-add">＋ Add patient</button>
+        </header>
+
+        <section id="dashboard" class="view active">
+            <div class="hero">
+                <small>CAREPOINT OVERVIEW</small>
+                <h2>Good day, Admin</h2>
+                <p>Here is the current snapshot of your hospital records.</p>
+            </div>
+
+            <div class="stats">
+                <article>
+                    <small>Total patients</small>
+                    <b id="total">0</b>
+                    <span>All registered records</span>
+                </article>
+
+                <article>
+                    <small>Currently admitted</small>
+                    <b id="admitted">0</b>
+                    <span>Active admissions</span>
+                </article>
+
+                <article>
+                    <small>Discharged</small>
+                    <b id="discharged">0</b>
+                    <span>Completed admissions</span>
+                </article>
+
+                <article>
+                    <small>Doctors assigned</small>
+                    <b id="doctors">0</b>
+                    <span>Unique doctors</span>
+                </article>
+            </div>
+
+            <article class="panel">
+                <div class="panelhead">
+                    <div>
+                        <h3>Recent patients</h3>
+                        <small>Latest records added</small>
+                    </div>
+                    <button class="link" data-go="patients">View all →</button>
+                </div>
+                <div id="recent"></div>
+            </article>
+        </section>
+
+        <section id="patients" class="view">
+            <div class="sectionhead">
+                <div>
+                    <h2>Patient directory</h2>
+                    <p>Search, review, update or discharge patient records.</p>
+                </div>
+                <button class="primary" data-go="register">＋ Register patient</button>
+            </div>
+
+            <div class="toolbar">
+                <input id="search" placeholder="Search ID, name, doctor, diagnosis or phone...">
+
+                <select id="filter">
+                    <option value="all">All statuses</option>
+                    <option value="admitted">Admitted</option>
+                    <option value="discharged">Discharged</option>
+                </select>
+
+                <select id="sort">
+                    <option value="newest">Newest first</option>
+                    <option value="id">ID: low to high</option>
+                    <option value="name">Name: A to Z</option>
+                    <option value="ageup">Age: low to high</option>
+                    <option value="agedown">Age: high to low</option>
+                </select>
+            </div>
+
+            <article class="panel">
+                <div id="patient-table"></div>
+            </article>
+        </section>
+
+        <section id="register" class="view">
+            <div class="sectionhead">
+                <div>
+                    <h2 id="form-title">Register new patient</h2>
+                    <p>Enter patient information. All fields are required.</p>
+                </div>
+            </div>
+
+            <article class="panel formpanel">
+                <form id="patient-form">
+                    <input type="hidden" id="editing">
+
+                    <div class="formgrid">
+                        <label>
+                            Patient ID
+                            <input id="pid" type="number" min="1" required placeholder="e.g. 1001">
+                        </label>
+
+                        <label>
+                            Full name
+                            <input id="name" required maxlength="70" placeholder="Patient name">
+                        </label>
+
+                        <label>
+                            Age
+                            <input id="age" type="number" min="0" max="130" required>
+                        </label>
+
+                        <label>
+                            Gender
+                            <select id="gender" required>
+                                <option value="">Select gender</option>
+                                <option>Female</option>
+                                <option>Male</option>
+                                <option>Other</option>
+                                <option>Prefer not to say</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Phone number
+                            <input id="phone" required maxlength="20">
+                        </label>
+
+                        <label>
+                            Diagnosis
+                            <input id="diagnosis" required maxlength="100">
+                        </label>
+
+                        <label>
+                            Attending doctor
+                            <input id="doctor" required maxlength="70">
+                        </label>
+
+                        <label>
+                            Admission status
+                            <select id="status">
+                                <option value="admitted">Admitted</option>
+                                <option value="discharged">Discharged</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="formactions">
+                        <button type="button" class="secondary" id="cancel">Cancel</button>
+                        <button class="primary" id="save">Save patient record</button>
+                    </div>
+                </form>
+            </article>
+        </section>
+
+        <section id="reports" class="view">
+            <div class="sectionhead">
+                <div>
+                    <h2>Hospital reports</h2>
+                    <p>Live summaries generated from entered patient records.</p>
+                </div>
+                <button class="secondary" id="csv">↓ Export CSV</button>
+            </div>
+
+            <div class="stats">
+                <article>
+                    <small>Total records</small>
+                    <b id="rtotal">0</b>
+                </article>
+
+                <article>
+                    <small>Admitted</small>
+                    <b id="radmitted">0</b>
+                </article>
+
+                <article>
+                    <small>Discharged</small>
+                    <b id="rdischarged">0</b>
+                </article>
+            </div>
+
+            <div class="reportgrid">
+                <article class="panel">
+                    <h3>Admission status</h3>
+                    <div id="chart"></div>
+                </article>
+
+                <article class="panel">
+                    <h3>Doctor workload</h3>
+                    <div id="doctor-report"></div>
+                </article>
+            </div>
+        </section>
+
+        <footer>
+            CarePoint Hospital Management System · HTML, CSS & JavaScript
+        </footer>
+    </main>
+
+    <div id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
